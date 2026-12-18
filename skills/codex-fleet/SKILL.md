@@ -1,6 +1,6 @@
 ---
 name: codex-fleet
-description: Standalone Codex CLI runner + fleet orchestrator. Does THREE things and always EXECUTES them (never just describes): (1) general code tasks via `codex exec`, (2) high-quality image generation via Codex's built-in `gpt-image-2` tool, and (3) parallel multi-lane fleets — spawning many `codex exec` delegates at once with worktree isolation. Defaults locked: model `gpt-6.1-sol` for code lanes (`gpt-6-astra` for image generation and second opinions), reasoning `high` for hard/precision lanes and `medium` for routine lanes (xhigh/max only for an explicitly heavy lane), `--skip-git-repo-check` always. For multiple independent jobs, fire them ALL in parallel — compute is not the constraint, throughput is. Triggers on: "use codex", "run codex", "codex exec", "imagegen", "generate image", "make image", "render this", "ask codex to ...", "have codex ...", "spawn a fleet", "parallel codex", any image-asset request (icons/sigils/banners/portraits/backgrounds/sprites/UI assets/mockups/photoreal/etc.), and any request to delegate code-level work to Codex.
+description: Standalone Codex CLI runner + fleet orchestrator. Does THREE things and always EXECUTES them (never just describes): (1) general code tasks via `codex exec`, (2) high-quality image generation via Codex's built-in `gpt-image-2` tool, and (3) parallel multi-lane fleets — spawning many `codex exec` delegates at once with worktree isolation. Defaults locked: model `gpt-6.2-sol` for code lanes (`gpt-6.3-astra` for image generation and second opinions), reasoning `high` for hard/precision lanes and `medium` for routine lanes (xhigh/max only for an explicitly heavy lane), `--skip-git-repo-check` always. For multiple independent jobs, fire them ALL in parallel — compute is not the constraint, throughput is. Triggers on: "use codex", "run codex", "codex exec", "imagegen", "generate image", "make image", "render this", "ask codex to ...", "have codex ...", "spawn a fleet", "parallel codex", any image-asset request (icons/sigils/banners/portraits/backgrounds/sprites/UI assets/mockups/photoreal/etc.), and any request to delegate code-level work to Codex.
 ---
 
 # Codex Fleet — Standalone Action Runner
@@ -28,7 +28,7 @@ If the user's request is "use codex to X" or "run codex on X", run `codex exec .
 
 ## Prerequisites
 
-- Codex CLI installed and authenticated (`codex --version`). Reasoning tiers `low`/`medium`/`high`/`xhigh` need 0.128+; `max` and `ultra` need `gpt-6-astra` and a current CLI (0.144+ is known good).
+- Codex CLI installed and authenticated (`codex --version`). Reasoning tiers `low`/`medium`/`high`/`xhigh` need 0.128+; `max` and `ultra` need a generation-6 astra or sol model (luna stops at `max`) and a current CLI (0.144+ is known good).
 - For the image-gen **CLI fallback** and `gpt-image-1.5` transparency path only: `OPENAI_API_KEY`. The built-in `image_gen` tool uses your Codex subscription and needs no key.
 
 ## Platform notes
@@ -57,7 +57,7 @@ needs only Codex CLI and Git Bash.
 
 | Setting | Value | When to override |
 |---|---|---|
-| Model | `gpt-6.1-sol` for code tasks | `gpt-6-astra` for image generation and second opinions; `gpt-6-luna` for bulk cleanup; otherwise `-m <model>` only if user specifies. History: gpt-5.5 → gpt-5.6-sol → gpt-6-astra (2026-09-05) → gpt-6.1-sol (2026-11-10) |
+| Model | `gpt-6.2-sol` for code tasks | `gpt-6.3-astra` for image generation, second opinions and extremely hard work; `gpt-6-luna` for bulk cleanup; otherwise `-m <model>` only if user specifies. History, code lanes: gpt-5.5 → gpt-5.6-sol → gpt-6-astra (2026-09-05) → gpt-6.1-sol (2026-11-10) → gpt-6.2-sol (2026-11-21). Astra lane: gpt-6-astra → gpt-6.2-astra (2026-11-19) → gpt-6.3-astra (2026-12-12) |
 | Reasoning effort | `high` for hard/precision lanes, `medium` for routine lanes | `xhigh`/`max` ONLY for an explicitly heavy lane ("use xhigh", "max reasoning", "deep"); `low` for cheap read lanes; `ultra` is opt-in because it enables OpenAI's automatic task delegation |
 | Service tier | **standard — fast is OFF** | see the note below; opt in per-call only |
 | Sandbox | `read-only` | `workspace-write` for edits; `danger-full-access` for image gen or network (ask first) |
@@ -65,7 +65,7 @@ needs only Codex CLI and Git Bash.
 | Stderr | suppressed (`2>/dev/null`) | only show when debugging |
 | `--color never` | recommended | when you need to grep stdout cleanly |
 
-Reasoning levels available on `gpt-6.1-sol` and `gpt-6-astra`: `low`, `medium`, `high`, `xhigh`, `max`, `ultra`. `medium`/`high` is enough for most lanes; reserve `xhigh`/`max` for a lane whose brief justifies it. Sol's own cache default is `low` (astra's is `medium`), so always pass the effort explicitly.
+Reasoning levels available on `gpt-6.2-sol` and `gpt-6.3-astra`: `low`, `medium`, `high`, `xhigh`, `max`, `ultra` (astra also lists `persistent` for long-running work). `medium`/`high` is enough for most lanes; reserve `xhigh`/`max` for a lane whose brief justifies it. Sol's own cache default is `low` (astra's is `medium`), so always pass the effort explicitly.
 
 **Briefing sol.** It follows the brief to the letter and adds nothing: write numbered steps, exact paths and commands, an acceptance check per step, and an out-of-scope list. Anything left unsaid will not happen. Open design questions get decided before the lane starts, or go to astra as a second opinion.
 
@@ -73,12 +73,11 @@ Reasoning levels available on `gpt-6.1-sol` and `gpt-6-astra`: `low`, `medium`, 
 
 | Model | Successor of | Use it for |
 |---|---|---|
-| `gpt-6-astra` | `gpt-5.6-sol` as fleet default | second opinions, out-of-the-box thinking, review lanes, and the agent model for image generation |
-| `gpt-6-sol` | `gpt-5.6-sol` | the sol tier, when the user asks for sol by name |
-| `gpt-6.1-sol` | `gpt-6-sol` | **the default for code lanes** — the strict executor, follows a detailed step-by-step brief to the letter (routing in [`astra-orchestration`](../astra-orchestration/SKILL.md)) |
+| `gpt-6.3-astra` | `gpt-6.2-astra`, `gpt-6-astra` | second opinions, out-of-the-box thinking, review lanes, extremely hard work, and the agent model for image generation. Reads audio as well as text and images, and watches video through `video_read` (how to brief it: [`astra-orchestration`](../astra-orchestration/SKILL.md)) |
+| `gpt-6.2-sol` | `gpt-6.1-sol`, `gpt-6-sol` | **the default for code lanes**: the strict executor, follows a detailed step-by-step brief to the letter (routing in [`astra-orchestration`](../astra-orchestration/SKILL.md)) |
 | `gpt-6-luna` | `gpt-5.6-luna` | the cheap read tier — context gathering, inventory sweeps, bulk data cleanup, mechanical edits against a verified spec |
 
-Smoke-verified 2026-09-26 on codex-cli 0.155.0 (`gpt-6.1-sol` on 0.167.0, 2026-11-10): each answers `codex exec -m <id>`, and an unknown `gpt-6-*` id is rejected with HTTP 400, so a green smoke means the id is real. The `gpt-5.6-sol` / `gpt-5.6-luna` ids are still served, but pin the generation-6 ids in new briefs.
+Smoke-verified 2026-12-18 on codex-cli 0.177.1: each answers `codex exec -m <id>`, and an unknown `gpt-6-*` id is rejected with HTTP 400 (seen on 0.155.0), so a green smoke means the id is real. The earlier ids (`gpt-6.2-astra`, `gpt-6-astra`, `gpt-6.1-sol`, `gpt-6-sol`, `gpt-5.6-sol`, `gpt-5.6-luna`) are still listed in the model catalog if an older run must be reproduced, but pin the ids above in new briefs.
 
 > **Fast tier is OFF by default — do not add it.** `-c service_tier=fast -c fast_default_opt_out=false` buys ~1.5× speed at ~2.5× rate cost. That trade is wrong for how this skill is used: everything here is background-first and parallel, so nobody is staring at a single lane's latency, and burning 2.5× rate on twenty lanes drains your limits for no wall-clock gain. Standard tier gives you the same quality plus rate-limit headroom. Every example in this file omits it deliberately. Opt in per-call only when a human is actively blocked on one foreground result — never for fleets, never as a global default.
 
@@ -90,7 +89,7 @@ Smoke-verified 2026-09-26 on codex-cli 0.155.0 (`gpt-6.1-sol` on 0.167.0, 2026-1
 
 ```bash
 codex exec --skip-git-repo-check \
-  -m gpt-6.1-sol \
+  -m gpt-6.2-sol \
   -c model_reasoning_effort=high \
   --sandbox read-only \
   "<PROMPT>" 2>/dev/null
@@ -115,7 +114,7 @@ Run any non-trivial codex task in the background. Don't block the main thread:
 
 ```
 Bash tool call:
-  command: codex exec --skip-git-repo-check -m gpt-6.1-sol \
+  command: codex exec --skip-git-repo-check -m gpt-6.2-sol \
            -c model_reasoning_effort=high \
            --sandbox read-only \
            "Review src/foo.ts for race conditions and report findings." 2>/dev/null
@@ -252,7 +251,7 @@ That last line about `cp/mv` is essential — without it, Codex over-interprets 
 
 ```bash
 codex exec --skip-git-repo-check --ephemeral -s danger-full-access \
-  -m gpt-6-astra \
+  -m gpt-6.3-astra \
   -c model_reasoning_effort=high \
   --ignore-rules \
   --color never \
@@ -261,7 +260,7 @@ codex exec --skip-git-repo-check --ephemeral -s danger-full-access \
 
 Flag breakdown:
 - `-s danger-full-access` — required to write files. Image-gen tool needs this sandbox level to copy the result to disk.
-- `-m gpt-6-astra` — agent model that decides to call `image_gen`. Best prompt-following for image workflows.
+- `-m gpt-6.3-astra` — agent model that decides to call `image_gen`. Best prompt-following for image workflows.
 - `-c model_reasoning_effort=high` — default per skill policy. `xhigh`/`max` only on explicit request.
 - `--ephemeral` — fresh session each call, no history pollution between image jobs.
 - `--ignore-rules` — skips repo-rule scanning (avoids policy hits on prompts).
@@ -475,7 +474,7 @@ python "$IMAGE_GEN" generate \
 
 ```bash
 codex exec --skip-git-repo-check --ephemeral -s danger-full-access \
-  -m gpt-6-astra \
+  -m gpt-6.3-astra \
   -c model_reasoning_effort=high \
   --ignore-rules \
   --color never \
@@ -566,7 +565,7 @@ A **fleet** is N `codex exec` delegates working at once. Each lane is a plain ba
 
 | Setting | Default | Why |
 |---|---|---|
-| Model | `gpt-6.1-sol` (`-m gpt-6.1-sol`) | The execution-lane model since 2026-11-10 (astra before that; astra stays for second-opinion and review lanes). Never silently downgrade. |
+| Model | `gpt-6.2-sol` (`-m gpt-6.2-sol`) | The execution-lane model: sol since 2026-11-10, `gpt-6.2-sol` since 2026-11-21 (astra before that; astra stays for second-opinion and review lanes). Never silently downgrade. |
 | Reasoning | `high` for hard/precision lanes, `medium` for routine lanes (`-c model_reasoning_effort=high`) | `xhigh`/`max` only for an explicitly heavy lane (gnarly refactors, deep debugging, gate review); `low` for cheap read lanes. astra is frontier-tier, so medium/high carries most work. |
 | Sandbox | `--approve-for-me` (alone, no `-s`) for write lanes; `--sandbox read-only` for read/review lanes | Write lanes need to edit their claimed files. Only grant what the lane needs. |
 | Working dir | `-C <lane dir>` | Anchor each lane in its claimed directory or worktree. |
@@ -576,7 +575,7 @@ A **fleet** is N `codex exec` delegates working at once. Each lane is a plain ba
 ```bash
 caffeinate -i codex exec --skip-git-repo-check --approve-for-me \
   -C <LANE_DIR> \
-  -m gpt-6.1-sol \
+  -m gpt-6.2-sol \
   -c model_reasoning_effort=high \
   "<SELF-CONTAINED LANE BRIEF>" > /tmp/lane-A.log 2>&1
 ```

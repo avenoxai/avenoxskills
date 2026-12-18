@@ -193,12 +193,11 @@ Long briefs go in a file; the prompt points at the file.
 
 GPT lanes run through `codex exec` (recipe in [`codex-fleet`](../codex-fleet/SKILL.md)).
 Execution lanes run on `-m gpt-6.2-sol`; pass `-m gpt-6.3-astra` for Astra
-work and second opinions and `-m gpt-6-luna` for bulk cleanup. `codex-fleet`
-still documents the earlier ids (`gpt-6.1-sol`, `gpt-6-astra`); the recipe is
-the same, only the `-m` value changes. Effort: `medium` for routine lanes,
-`high` for precision lanes, `xhigh` or `max` only for an explicitly heavy
-lane. When assigning fleet lanes, stamp the model per lane in the spec so the
-launch is mechanical and no routing decision happens at spawn time.
+work and second opinions and `-m gpt-6-luna` for bulk cleanup. Effort:
+`medium` for routine lanes, `high` for precision lanes, `xhigh` or `max` only
+for an explicitly heavy lane. When assigning fleet lanes, stamp the model per
+lane in the spec so the launch is mechanical and no routing decision happens
+at spawn time.
 
 ## Exceptions
 
