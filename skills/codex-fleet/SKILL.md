@@ -75,7 +75,7 @@ Reasoning levels available on `gpt-6.1-sol` and `gpt-6-astra`: `low`, `medium`, 
 |---|---|---|
 | `gpt-6-astra` | `gpt-5.6-sol` as fleet default | second opinions, out-of-the-box thinking, review lanes, and the agent model for image generation |
 | `gpt-6-sol` | `gpt-5.6-sol` | the sol tier, when the user asks for sol by name |
-| `gpt-6.1-sol` | `gpt-6-sol` | **the default for code lanes** — the strict executor, follows a detailed step-by-step brief to the letter (routing in [`fable-orchestration`](../fable-orchestration/SKILL.md)) |
+| `gpt-6.1-sol` | `gpt-6-sol` | **the default for code lanes** — the strict executor, follows a detailed step-by-step brief to the letter (routing in [`astra-orchestration`](../astra-orchestration/SKILL.md)) |
 | `gpt-6-luna` | `gpt-5.6-luna` | the cheap read tier — context gathering, inventory sweeps, bulk data cleanup, mechanical edits against a verified spec |
 
 Smoke-verified 2026-09-26 on codex-cli 0.155.0 (`gpt-6.1-sol` on 0.167.0, 2026-11-10): each answers `codex exec -m <id>`, and an unknown `gpt-6-*` id is rejected with HTTP 400, so a green smoke means the id is real. The `gpt-5.6-sol` / `gpt-5.6-luna` ids are still served, but pin the generation-6 ids in new briefs.
