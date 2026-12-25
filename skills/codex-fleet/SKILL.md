@@ -73,8 +73,8 @@ Reasoning levels available on `gpt-6.2-sol` and `gpt-6.3-astra`: `low`, `medium`
 
 | Model | Successor of | Use it for |
 |---|---|---|
-| `gpt-6.3-astra` | `gpt-6.2-astra`, `gpt-6-astra` | second opinions, out-of-the-box thinking, review lanes, extremely hard work, and the agent model for image generation. Reads audio as well as text and images, and watches video through `video_read` (how to brief it: [`astra-orchestration`](../astra-orchestration/SKILL.md)) |
-| `gpt-6.2-sol` | `gpt-6.1-sol`, `gpt-6-sol` | **the default for code lanes**: the strict executor, follows a detailed step-by-step brief to the letter (routing in [`astra-orchestration`](../astra-orchestration/SKILL.md)) |
+| `gpt-6.3-astra` | `gpt-6.2-astra`, `gpt-6-astra` | second opinions, out-of-the-box thinking, review lanes, extremely hard work, and the agent model for image generation. Reads audio as well as text and images, and watches video through `video_read` (how to brief it: [`model-orchestration`](../model-orchestration/SKILL.md)) |
+| `gpt-6.2-sol` | `gpt-6.1-sol`, `gpt-6-sol` | **the default for code lanes**: the strict executor, follows a detailed step-by-step brief to the letter (routing in [`model-orchestration`](../model-orchestration/SKILL.md)) |
 | `gpt-6-luna` | `gpt-5.6-luna` | the cheap read tier — context gathering, inventory sweeps, bulk data cleanup, mechanical edits against a verified spec |
 
 Smoke-verified 2026-12-18 on codex-cli 0.177.1: each answers `codex exec -m <id>`, and an unknown `gpt-6-*` id is rejected with HTTP 400 (seen on 0.155.0), so a green smoke means the id is real. The earlier ids (`gpt-6.2-astra`, `gpt-6-astra`, `gpt-6.1-sol`, `gpt-6-sol`, `gpt-5.6-sol`, `gpt-5.6-luna`) are still listed in the model catalog if an older run must be reproduced, but pin the ids above in new briefs.

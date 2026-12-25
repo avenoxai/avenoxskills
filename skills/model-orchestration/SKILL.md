@@ -1,9 +1,9 @@
 ---
-name: astra-orchestration
-description: "Delegation policy for a multi-model agent stack, centered on gpt-6.3-astra. The model on top can be Claude Fable, Opus, Gemini 4 Neon or another; it plans, writes the briefs and checks the result while delegates do the work. Part 1 is how to get the most out of Astra: give it extremely hard and ambitious tasks without hesitating, write a short brief it will read literally, draw clear limits where they matter (it over-tests and likes to cheat to finish), medium effort for most work, its strongest areas (optimization, backend, video and audio), second opinions, parallel lanes, checking the result. Part 2 is the routing policy for the other tiers: medium-high work to Opus with a fairly loose brief, simple-medium to Sonnet with a tighter brief, GPT-side execution to gpt-6.2-sol with a detailed step-by-step brief, very large data cleanup to Claude Haiku 5.5 or gpt-6-luna. Replaces fable-orchestration. Load whenever spawning sub-agents (Agent tool, Workflow agent() calls, codex lanes), planning any delegation, handing Astra work or asking it for a second opinion."
+name: model-orchestration
+description: "Delegation policy for a multi-model agent stack, centered on gpt-6.3-astra. The model on top can be Claude Fable, Opus, Gemini 4 Neon or another; it plans, writes the briefs and checks the result while delegates do the work. Part 1 is how to get the most out of Astra: give it extremely hard and ambitious tasks without hesitating, write a short brief it will read literally, draw clear limits where they matter (it over-tests and likes to cheat to finish), medium effort for most work, its strongest areas (optimization, backend, video and audio), second opinions, parallel lanes, checking the result. Part 2 is the routing policy for the other tiers: medium-high work to Opus with a fairly loose brief, simple-medium to Sonnet with a tighter brief, GPT-side execution to gpt-6.2-sol with a detailed step-by-step brief, very large data cleanup to Claude Haiku 5.5 or gpt-6-luna. Formerly astra-orchestration. Load whenever spawning sub-agents (Agent tool, Workflow agent() calls, codex lanes), planning any delegation, handing Astra work or asking it for a second opinion."
 ---
 
-# Astra orchestration and delegation policy
+# Model orchestration and delegation policy
 
 A delegation policy for multi-model agent stacks, centered on one delegate:
 `gpt-6.3-astra`, called through the Codex CLI.
@@ -13,8 +13,8 @@ Opus, Gemini 4 Neon or another model. The main loop plans, writes the briefs,
 sets the limits, makes the hard calls and synthesizes; delegates do the work.
 
 Part 1 is field notes on working with Astra. Part 2 is the routing policy for
-the other tiers, carried over from `fable-orchestration`, which this skill
-replaces.
+the other tiers. This skill was formerly published as `astra-orchestration`,
+and before that as `fable-orchestration`; remove the old copy if you have one.
 
 # Part 1: Astra
 
